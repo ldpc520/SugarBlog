@@ -935,3 +935,12 @@ a.blog-tag:hover { opacity: .82; color: #fff; }
 .article-toc-wrapper .sugar-toc a{font-size:13.5px}
 @media(max-width:1200px){.article-side{display:none}}
 @media(max-width:900px){.article-toc-wrapper{display:none}}
+
+/* v1.4.1: 文章页加宽中间正文,代码块横向滚动不撑破布局 */
+body.single .page-shell{max-width:1520px}
+.single-layout{max-width:1520px}
+.article-side{width:230px}
+.article-toc-wrapper{width:210px}
+.post-body pre{overflow-x:auto;max-width:100%}
+.post-body pre code{white-space:pre;word-break:normal}
+.post-body{overflow-wrap:break-word}
