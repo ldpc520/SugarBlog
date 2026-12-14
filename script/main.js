@@ -132,7 +132,7 @@
           hd.textContent.replace(/</g, '&lt;') + '</a></li>';
       });
       toc.innerHTML = html + '</ul>';
-      postBody.parentNode.insertBefore(toc, postBody);
+      var slot=document.getElementById('sugar-toc-slot'); if(slot){slot.appendChild(toc);}else{postBody.parentNode.insertBefore(toc, postBody);}
     }
     var addCopyBtns = function () {
     postBody.querySelectorAll('pre').forEach(function (pre) {
