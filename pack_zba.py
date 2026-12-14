@@ -24,5 +24,5 @@ for dirpath,dirs,files in os.walk(base):
         data=open(os.path.join(dirpath,fn),'rb').read()
         s+=f'<file><path>SugarBlog/{relp}</path><stream>{base64.b64encode(data).decode()}</stream></file>\n'
 s+='<verify>'+base64.b64encode(b'\n').decode()+'</verify></app>'
-open(out,'wb').write(gzip.compress(s.encode(),9))
+open(out,'wb').write(s.encode() if '--no-gzip' in sys.argv else gzip.compress(s.encode(),9))
 print('packed',t('version'))
