@@ -1,0 +1,14 @@
+SugarBlog - Z-BlogPHP 主题
+
+本主题的视觉风格与部分设计思路源自开源项目 sugar-blog
+(https://github.com/ATQQ/sugar-blog)，该项目采用 MIT 许可证，
+原文见本目录 LICENSE 文件（Copyright (c) 2020 sugar）。
+
+本主题为独立移植/二次开发作品，与原作者无隶属或背书关系。
+主题代码按 MIT 许可证分发；使用、修改、再分发（含收费）时
+请保留 LICENSE 与本说明。
+
+第三方说明：
+- Z-BlogPHP 为其各自权利人的商标/项目，页脚保留 Powered by 标识。
+- 主题未捆绑任何第三方图片、字体或图标素材；默认封面图与
+  预览图为本主题自绘。
