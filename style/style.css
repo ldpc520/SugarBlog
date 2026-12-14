@@ -945,8 +945,6 @@ body.single .page-shell{max-width:1520px}
 .post-body pre code{white-space:pre;word-break:normal}
 .post-body{overflow-wrap:break-word}
 
-/* v1.4.2: 代码插件工具栏按钮固定到代码块顶部标题栏,不与代码同排 */
-.post-body pre{padding-top:44px}
-.post-body pre>[class*="btn"],.post-body pre>button:not(.sugar-copy-btn),
-.post-body pre>[class*="toolbar"],.post-body pre>[class*="tools"]{
-  position:absolute !important;top:8px !important;bottom:auto !important}
+/* v1.4.3: 通用兼容代码插件:pre零内边距,插件标题栏/按钮按自身定位;内边距在code上 */
+.post-body pre{padding:0}
+.post-body pre>code{display:block;padding:16px;overflow-x:auto}
