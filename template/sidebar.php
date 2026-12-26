@@ -123,7 +123,6 @@ if (!isset($showFriendCard) || $showFriendCard) {
       <i class="num">{$key+1}</i>
       <div class="des">
         <a href="{$rp.Url}" class="title" title="{$rp.Title}">{$rp.Title}</a>
-        <div class="recommend-meta"><span>{$rp.Time('Y-m-d')}</span>{if $rp.Category.Name} · <span>{$rp.Category.Name}</span>{/if}</div>
       </div>
     </li>
     {/foreach}
