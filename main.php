@@ -116,25 +116,25 @@ require $blogpath . 'zb_system/admin/admin_top.php';
     .sugar-admin input[type=text],.sugar-admin textarea,.sugar-admin select{width:100%;padding:6px 8px;border:1px solid #d5d5d5;border-radius:3px;box-sizing:border-box;font-family:inherit;font-size:13px}
     .sugar-admin textarea{min-height:80px;resize:vertical;line-height:1.6}
     .sugar-admin .tip{color:#999;font-size:12px;display:block;margin-top:4px;line-height:1.6}
-    .sugar-admin .btn{display:inline-block;padding:9px 26px;background:#3451b2;color:#fff;border:0;border-radius:4px;cursor:pointer;font-size:14px;margin-top:20px}
-    .sugar-admin .btn:hover{background:#2b4396}
+    .sugar-admin .btn{display:inline-block;padding:9px 26px;background:#5b5e7d;color:#fff;border:0;border-radius:4px;cursor:pointer;font-size:14px;margin-top:20px}
+    .sugar-admin .btn:hover{background:#4a4d68}
     .sugar-admin label.inline{display:inline-block;margin-right:18px}
     .sugar-admin input[type=color]{width:58px;height:30px;padding:2px;border:1px solid #d5d5d5;border-radius:3px;vertical-align:middle;cursor:pointer;background:#fff}
-    .sugar-admin input[type=range]{width:220px;vertical-align:middle;accent-color:#3451b2}
+    .sugar-admin input[type=range]{width:220px;vertical-align:middle;accent-color:#5b5e7d}
     .sugar-admin .font-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
     .sugar-admin .font-row select{width:auto;min-width:220px;flex:1;max-width:340px}
     .sugar-admin .font-row .color-cell{display:flex;align-items:center;gap:6px;white-space:nowrap;color:#666}
     .sugar-admin .sugar-tabs{display:flex;flex-wrap:wrap;gap:4px;margin:16px 0 0;border-bottom:1px solid #d5d5d5}
     .sugar-admin .sugar-tab{padding:9px 16px;border:1px solid transparent;border-bottom:0;background:transparent;color:#555;cursor:pointer;font-size:13px;border-radius:4px 4px 0 0;position:relative;top:1px}
-    .sugar-admin .sugar-tab:hover{color:#3451b2;background:#f5f7ff}
-    .sugar-admin .sugar-tab.active{background:#fff;border-color:#d5d5d5;color:#3451b2;font-weight:600}
+    .sugar-admin .sugar-tab:hover{color:#5b5e7d;background:#f0f0f5}
+    .sugar-admin .sugar-tab.active{background:#fff;border-color:#d5d5d5;color:#5b5e7d;font-weight:600}
     .sugar-admin .sugar-tab-panel{display:none;padding-top:2px}
     .sugar-admin .sugar-tab-panel.active{display:block}
     .sugar-admin .sugar-save-bar{border-top:1px solid #e5e5e5;margin-top:18px;padding-top:4px}
     .sugar-admin .sugar-font-reset{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px dashed #e5e5e5}
     .sugar-admin .sugar-font-reset .tip{margin:0}
-    .sugar-admin .btn.btn-ghost{margin-top:0;background:#fff;color:#3451b2;border:1px solid #c3cef6;padding:8px 20px}
-    .sugar-admin .btn.btn-ghost:hover{background:#f5f7ff;color:#2b4396;border-color:#a5b6ef}
+    .sugar-admin .btn.btn-ghost{margin-top:0;background:#fff;color:#5b5e7d;border:1px solid #c9cbd8;padding:8px 20px}
+    .sugar-admin .btn.btn-ghost:hover{background:#f0f0f5;color:#4a4d68;border-color:#a9abc2}
   </style>
   <h2>粥里有勺糖 · 主题设置</h2>
   <form method="post" action="">
@@ -192,7 +192,8 @@ require $blogpath . 'zb_system/admin/admin_top.php';
       <tr>
         <td class="label">主题强调色</td>
         <td><select name="ThemeColor">
-          <option value="indigo"<?php echo sugar_sel(sugar_cfg('ThemeColor'), 'indigo'); ?>>靛蓝（仿站默认）</option>
+          <option value="luodian"<?php echo sugar_sel(sugar_cfg('ThemeColor', 'luodian'), 'luodian'); ?>>螺甸紫（素雅双色 · 新默认）</option>
+          <option value="indigo"<?php echo sugar_sel(sugar_cfg('ThemeColor'), 'indigo'); ?>>靛蓝（旧版仿站）</option>
           <option value="blue"<?php echo sugar_sel(sugar_cfg('ThemeColor'), 'blue'); ?>>Element 蓝</option>
           <option value="green"<?php echo sugar_sel(sugar_cfg('ThemeColor'), 'green'); ?>>绿色</option>
           <option value="red"<?php echo sugar_sel(sugar_cfg('ThemeColor'), 'red'); ?>>红色</option>
@@ -215,7 +216,8 @@ require $blogpath . 'zb_system/admin/admin_top.php';
       <tr>
         <td class="label">背景色调</td>
         <td><select name="BgTone">
-          <option value="default"<?php echo sugar_sel(sugar_cfg('BgTone', 'default'), 'default'); ?>>默认白</option>
+          <option value="luodian"<?php echo sugar_sel(sugar_cfg('BgTone', 'luodian'), 'luodian'); ?>>芡实白（素雅双色 · 新默认）</option>
+          <option value="default"<?php echo sugar_sel(sugar_cfg('BgTone', 'luodian'), 'default'); ?>>默认白</option>
           <option value="warm"<?php echo sugar_sel(sugar_cfg('BgTone', 'default'), 'warm'); ?>>暖米黄</option>
           <option value="cool"<?php echo sugar_sel(sugar_cfg('BgTone', 'default'), 'cool'); ?>>淡蓝</option>
           <option value="green"<?php echo sugar_sel(sugar_cfg('BgTone', 'default'), 'green'); ?>>淡绿</option>
@@ -262,13 +264,13 @@ require $blogpath . 'zb_system/admin/admin_top.php';
       <tr>
         <td class="label">背景模糊度</td>
         <td><input type="range" name="BgBlur" id="sugar-bg-blur" min="0" max="20" step="1" value="<?php echo intval(sugar_cfg('BgBlur', '4')); ?>" oninput="document.getElementById('sugar-bg-blur-val').textContent=this.value+'px'" />
-          <span id="sugar-bg-blur-val" style="display:inline-block;min-width:38px;color:#3451b2;font-weight:600"><?php echo intval(sugar_cfg('BgBlur', '4')); ?>px</span>
+          <span id="sugar-bg-blur-val" style="display:inline-block;min-width:38px;color:#5b5e7d;font-weight:600"><?php echo intval(sugar_cfg('BgBlur', '4')); ?>px</span>
           <span class="tip">0 = 不模糊，数值越大背景越虚（0-20px）。只虚化背景图，不影响文章和卡片文字</span></td>
       </tr>
       <tr>
         <td class="label">背景遮罩浓度</td>
         <td><input type="range" name="BgOverlay" id="sugar-bg-overlay" min="0" max="100" step="5" value="<?php echo intval(sugar_cfg('BgOverlay', '35')); ?>" oninput="document.getElementById('sugar-bg-overlay-val').textContent=this.value+'%'" />
-          <span id="sugar-bg-overlay-val" style="display:inline-block;min-width:38px;color:#3451b2;font-weight:600"><?php echo intval(sugar_cfg('BgOverlay', '35')); ?>%</span>
+          <span id="sugar-bg-overlay-val" style="display:inline-block;min-width:38px;color:#5b5e7d;font-weight:600"><?php echo intval(sugar_cfg('BgOverlay', '35')); ?>%</span>
           <span class="tip">控制盖在背景图上的半透明色：0% = 完整显示原图，100% = 完全遮住（纯色）。默认 35%，图片清晰且卡片文字仍可读。如果模糊度调到 0 背景还是偏淡，把这里再调低即可</span></td>
       </tr>
       <tr>

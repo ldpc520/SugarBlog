@@ -4,7 +4,7 @@
 <name>粥里有勺糖 (Sugar Blog)</name>
 <url>https://github.com/ATQQ/sugar-blog</url>
 <note>仿 sugarat.top / @sugarat/theme 风格的卡片式博客主题，支持亮/暗双主题、Ctrl+K 弹出式搜索、背景图/色调、卡片强调色、字体颜色自定义、置顶角标、友链、标签云、精选文章。</note>
-<description>仿 sugarat.top 博客风格的 Z-BlogPHP 主题。卡片式文章列表、VitePress 风格导航与弹出式搜索（Ctrl+K）、亮/暗主题切换、作者信息卡、精选文章、友链、彩色标签云。后台可切换背景图/色调、卡片强调色边框，并单独设置各位置字体与颜色。</description>
+<description>仿 sugarat.top 博客风格的 Z-BlogPHP 主题。卡片式文章列表、VitePress 风格导航与弹出式搜索（Ctrl+K）、亮/暗主题切换、作者信息卡、精选文章、友链、彩色标签云。v1.4.5 新风格:螺甸紫+芡实白素雅双色、导航流体高亮、卡片错落浮现与追光。后台可切换背景图/色调、卡片强调色边框，并单独设置各位置字体与颜色。</description>
 <path>main.php</path>
 <include>include.php</include>
 <level>1</level>
@@ -19,9 +19,9 @@
   <url>https://github.com/ATQQ/sugar-blog</url>
 </source>
 <adapted>162090</adapted>
-<version>1.4.4</version>
+<version>1.4.5</version>
 <pubdate>2026-12-08</pubdate>
-<modified>2026-12-14</modified>
+<modified>2026-12-26</modified>
 <price>0</price>
 <phpver>7.4</phpver>
 <advanced>

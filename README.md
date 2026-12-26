@@ -2,7 +2,7 @@
 
 Z-BlogPHP 主题，设计源自 [ATQQ/sugar-blog](https://github.com/ATQQ/sugar-blog)（MIT 许可），二次开发维护。
 
-当前版本：v1.4.4（2026-12-14）
+当前版本：v1.4.5（2026-12-26）
 
 ## 特性
 - 明暗双模式，防闪烁
@@ -11,6 +11,7 @@ Z-BlogPHP 主题，设计源自 [ATQQ/sugar-blog](https://github.com/ATQQ/sugar-
 - 封面图懒加载，后台可视化设置（每页文章数、友链、自定义 CSS 等）
 - 文章页三栏布局：左侧相关文章、中间正文、右侧目录（吸顶跟随）
 - 兼容主流代码高亮插件（加强版代码高亮、代码高亮美化等），工具栏不重叠
+- v1.4.5 新风格重构：素雅双色「螺甸紫 #737699 + 芡实白 #E2E2E4」为新默认配色（后台主题色选「螺甸紫」、背景色调选「芡实白」；旧靛蓝保留可选，已保存的设置不被覆盖）；导航流体高亮、文章卡片错落浮现 + 鼠标追光、按钮白底描边悬停反转、评论提交形变反馈；动效克制（transform/opacity、尊重 prefers-reduced-motion、触屏降级）
 
 ## 安装
 下载安装包：[Gitee](https://gitee.com/ldtv/SugarBlog/raw/main/dist/SugarBlog.zba) / [GitHub](https://github.com/ldpc520/SugarBlog/raw/main/dist/SugarBlog.zba)

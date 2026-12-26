@@ -168,4 +168,79 @@
       });
     }).observe(postBody, { childList: true, subtree: true });
   }
+
+  /* ---------- v1.4.5: 流体高亮 / 错落浮现 / 卡片追光 / 评论形变提交 ---------- */
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* 导航流体高亮(仅电脑端):高亮块滑到悬停/当前项,到位轻回弹 */
+  var navMenuEl = document.querySelector('.nav-menu');
+  if (navMenuEl && finePointer && !reducedMotion && window.innerWidth > 719) {
+    var navLinks = navMenuEl.querySelectorAll('.nav-modules > li > a, :scope > .nav-link');
+    if (navLinks.length) {
+      var glider = document.createElement('span');
+      glider.className = 'nav-glider';
+      navMenuEl.insertBefore(glider, navMenuEl.firstChild);
+      root.classList.add('sugar-glider');
+      var activeLink = null;
+      navLinks.forEach(function (a) {
+        if (a.classList.contains('active') || a.pathname === window.location.pathname) activeLink = a;
+      });
+      var moveGlider = function (a) {
+        if (!a) { glider.style.opacity = '0'; return; }
+        glider.style.width = a.offsetWidth + 'px';
+        glider.style.height = a.offsetHeight + 'px';
+        glider.style.transform = 'translate(' + a.offsetLeft + 'px,' + a.offsetTop + 'px)';
+        glider.style.opacity = '1';
+      };
+      navLinks.forEach(function (a) {
+        a.addEventListener('mouseenter', function () { moveGlider(a); });
+        a.addEventListener('focus', function () { moveGlider(a); });
+      });
+      navMenuEl.addEventListener('mouseleave', function () { moveGlider(activeLink); });
+      window.addEventListener('resize', function () { moveGlider(activeLink); });
+      moveGlider(activeLink);
+    }
+  }
+
+  /* 文章卡片 + 侧栏卡片错落浮现:滚动入场每 80ms 错峰,只播一次 */
+  var revealEls = document.querySelectorAll('.blog-list > li, .blog-info .card');
+  if (revealEls.length && !reducedMotion && 'IntersectionObserver' in window) {
+    root.classList.add('sugar-js');
+    var revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        var idx = Array.prototype.indexOf.call(revealEls, el);
+        el.style.transitionDelay = (Math.min(idx, 8) * 80) + 'ms';
+        el.classList.add('in');
+        revealIO.unobserve(el);
+        setTimeout(function () { el.style.transitionDelay = ''; }, 1200);
+      });
+    }, { threshold: 0.08 });
+    revealEls.forEach(function (el) { revealIO.observe(el); });
+  }
+
+  /* 卡片追光(仅电脑端):指针坐标映射径向高光 */
+  if (finePointer && !reducedMotion) {
+    document.addEventListener('pointermove', function (e) {
+      var card = e.target.closest ? e.target.closest('.blog-item') : null;
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+  }
+
+  /* 评论提交形变:点击后按钮变「提交中…」防重复提交(页面随后刷新) */
+  var commentForm = document.querySelector('.comment-form form');
+  if (commentForm) {
+    commentForm.addEventListener('submit', function () {
+      var btn = commentForm.querySelector('button[type="submit"], button:not([type])');
+      if (btn && !btn.classList.contains('sugar-loading')) {
+        btn.classList.add('sugar-loading');
+        btn.textContent = '提交中…';
+      }
+    });
+  }
 })();
