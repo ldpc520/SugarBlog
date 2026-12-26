@@ -193,7 +193,15 @@ function SugarBlog_CustomStyle()
         /* ---------- 背景：色调模式 ---------- */
         // 顺序：亮色 bg / bg-alt / nav，暗色 bg / bg-alt / nav
         $tones = array(
-            'luodian' => array('#f2f2f4', '#e2e2e4', '#f2f2f4e6', '#1d1e26', '#17181f', '#1d1e26cc'),
+            // 素雅双色 8 组辅色(v1.4.6):深辅色(湛蓝/素灰色)亮色用浅色调作底,原色作暗色底/alt
+            'zhanlan'   => array('#eef3f7', '#d3e0ea', '#eef3f7e6', '#162c3d', '#1f3d55', '#162c3dcc'),
+            'luodian'   => array('#f2f2f4', '#e2e2e4', '#f2f2f4e6', '#1d1e26', '#17181f', '#1d1e26cc'),
+            'ningzhi'   => array('#faf6ea', '#f1e7cc', '#faf6eae6', '#2a261b', '#211d15', '#2a261bcc'),
+            'naishuang' => array('#fdf6ee', '#f6e0c8', '#fdf6eee6', '#2d2118', '#241a12', '#2d2118cc'),
+            'qianmi'    => array('#fdfdf2', '#f9f9dd', '#fdfdf2e6', '#28281c', '#1f1f16', '#28281ccc'),
+            'yuepo'     => array('#f3f4f4', '#dde0df', '#f3f4f4e6', '#242727', '#1c1f1f', '#242727cc'),
+            'zhenzhu'   => array('#faf8f4', '#f2efe7', '#faf8f4e6', '#26241f', '#1e1c18', '#26241fcc'),
+            'suhui'     => array('#f0f3f5', '#d9e0e5', '#f0f3f5e6', '#232b31', '#576570', '#232b31cc'),
             'warm'  => array('#fffdf7', '#faf5e9', '#fffdf7e6', '#221f19', '#1d1a15', '#221f19cc'),
             'cool'  => array('#f5faff', '#eaf3ff', '#f5faffe6', '#16202b', '#121b24', '#16202bcc'),
             'green' => array('#f6fcf8', '#eaf7ef', '#f6fcf8e6', '#17231c', '#131e17', '#17231ccc'),
@@ -203,7 +211,8 @@ function SugarBlog_CustomStyle()
         $tone = $val('BgTone', 'default');
         if (isset($tones[$tone])) {
             $t = $tones[$tone];
-            $css[] = 'html{--vp-c-bg:' . $t[0] . ';--vp-c-bg-alt:' . $t[1] . ';--nav-bgc:' . $t[2] . '}';
+            // v1.4.6: 必须用 :root,html 选择器特异性低于 style.css 的 :root 变量定义,色调会被压住不生效
+            $css[] = ':root{--vp-c-bg:' . $t[0] . ';--vp-c-bg-alt:' . $t[1] . ';--nav-bgc:' . $t[2] . '}';
             $css[] = 'html.dark{--vp-c-bg:' . $t[3] . ';--vp-c-bg-alt:' . $t[4] . ';--nav-bgc:' . $t[5] . '}';
         }
     }

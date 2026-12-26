@@ -169,7 +169,7 @@
     }).observe(postBody, { childList: true, subtree: true });
   }
 
-  /* ---------- v1.4.5: 流体高亮 / 错落浮现 / 卡片追光 / 评论形变提交 ---------- */
+  /* ---------- v1.4.5/1.4.6: 流体高亮 / 错落浮现 / 卡片追光 / 评论形变提交 ---------- */
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -186,19 +186,32 @@
       navLinks.forEach(function (a) {
         if (a.classList.contains('active') || a.pathname === window.location.pathname) activeLink = a;
       });
+      var currentLink = activeLink;
       var moveGlider = function (a) {
+        currentLink = a || null;
         if (!a) { glider.style.opacity = '0'; return; }
-        glider.style.width = a.offsetWidth + 'px';
-        glider.style.height = a.offsetHeight + 'px';
-        glider.style.transform = 'translate(' + a.offsetLeft + 'px,' + a.offsetTop + 'px)';
+        /* v1.4.6: a 的 offsetParent 是 position:relative 的 li,offsetLeft 恒近 0,
+           改用 getBoundingClientRect 计算 a 相对 .nav-menu 容器的位置 */
+        var menuRect = navMenuEl.getBoundingClientRect();
+        var rect = a.getBoundingClientRect();
+        glider.style.width = rect.width + 'px';
+        glider.style.height = rect.height + 'px';
+        glider.style.transform = 'translate(' +
+          (rect.left - menuRect.left - navMenuEl.clientLeft) + 'px,' +
+          (rect.top - menuRect.top - navMenuEl.clientTop) + 'px)';
         glider.style.opacity = '1';
       };
       navLinks.forEach(function (a) {
         a.addEventListener('mouseenter', function () { moveGlider(a); });
         a.addEventListener('focus', function () { moveGlider(a); });
+        a.addEventListener('click', function () { activeLink = a; moveGlider(a); });
       });
       navMenuEl.addEventListener('mouseleave', function () { moveGlider(activeLink); });
-      window.addEventListener('resize', function () { moveGlider(activeLink); });
+      navMenuEl.addEventListener('focusout', function (e) {
+        if (!navMenuEl.contains(e.relatedTarget)) moveGlider(activeLink);
+      });
+      window.addEventListener('resize', function () { moveGlider(currentLink); });
+      window.addEventListener('load', function () { moveGlider(currentLink); });
       moveGlider(activeLink);
     }
   }

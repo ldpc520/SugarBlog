@@ -192,13 +192,21 @@ require $blogpath . 'zb_system/admin/admin_top.php';
       <tr>
         <td class="label">主题强调色</td>
         <td><select name="ThemeColor">
-          <option value="luodian"<?php echo sugar_sel(sugar_cfg('ThemeColor', 'luodian'), 'luodian'); ?>>螺甸紫（素雅双色 · 新默认）</option>
+          <option value="qiangwei"<?php echo sugar_sel(sugar_cfg('ThemeColor', 'luodian'), 'qiangwei'); ?>>蔷薇（素雅双色 · 配湛蓝）</option>
+          <option value="luodian"<?php echo sugar_sel(sugar_cfg('ThemeColor', 'luodian'), 'luodian'); ?>>螺甸紫（素雅双色 · 配芡实白 · 默认）</option>
+          <option value="wasong"<?php echo sugar_sel(sugar_cfg('ThemeColor', 'luodian'), 'wasong'); ?>>瓦松绿（素雅双色 · 配凝脂）</option>
+          <option value="shanhu"<?php echo sugar_sel(sugar_cfg('ThemeColor', 'luodian'), 'shanhu'); ?>>珊瑚红（素雅双色 · 配奶霜白）</option>
+          <option value="qiubo"<?php echo sugar_sel(sugar_cfg('ThemeColor', 'luodian'), 'qiubo'); ?>>秋波（素雅双色 · 配浅米）</option>
+          <option value="mihuang"<?php echo sugar_sel(sugar_cfg('ThemeColor', 'luodian'), 'mihuang'); ?>>蜜黄（素雅双色 · 配月魄）</option>
+          <option value="heye"<?php echo sugar_sel(sugar_cfg('ThemeColor', 'luodian'), 'heye'); ?>>荷叶绿（素雅双色 · 配珍珠灰）</option>
+          <option value="songshi"<?php echo sugar_sel(sugar_cfg('ThemeColor', 'luodian'), 'songshi'); ?>>松石（素雅双色 · 配素灰色）</option>
           <option value="indigo"<?php echo sugar_sel(sugar_cfg('ThemeColor'), 'indigo'); ?>>靛蓝（旧版仿站）</option>
           <option value="blue"<?php echo sugar_sel(sugar_cfg('ThemeColor'), 'blue'); ?>>Element 蓝</option>
           <option value="green"<?php echo sugar_sel(sugar_cfg('ThemeColor'), 'green'); ?>>绿色</option>
           <option value="red"<?php echo sugar_sel(sugar_cfg('ThemeColor'), 'red'); ?>>红色</option>
           <option value="orange"<?php echo sugar_sel(sugar_cfg('ThemeColor'), 'orange'); ?>>橙色</option>
-        </select></td>
+        </select>
+          <span class="tip">素雅双色共 8 组，建议与下方「背景色调」成对选择（如蔷薇配湛蓝、螺甸紫配芡实白），效果最协调</span></td>
       </tr>
       <tr>
         <td class="label">网站图标（favicon）</td>
@@ -216,7 +224,14 @@ require $blogpath . 'zb_system/admin/admin_top.php';
       <tr>
         <td class="label">背景色调</td>
         <td><select name="BgTone">
-          <option value="luodian"<?php echo sugar_sel(sugar_cfg('BgTone', 'luodian'), 'luodian'); ?>>芡实白（素雅双色 · 新默认）</option>
+          <option value="zhanlan"<?php echo sugar_sel(sugar_cfg('BgTone', 'luodian'), 'zhanlan'); ?>>湛蓝（素雅双色 · 配蔷薇）</option>
+          <option value="luodian"<?php echo sugar_sel(sugar_cfg('BgTone', 'luodian'), 'luodian'); ?>>芡实白（素雅双色 · 配螺甸紫 · 默认）</option>
+          <option value="ningzhi"<?php echo sugar_sel(sugar_cfg('BgTone', 'luodian'), 'ningzhi'); ?>>凝脂（素雅双色 · 配瓦松绿）</option>
+          <option value="naishuang"<?php echo sugar_sel(sugar_cfg('BgTone', 'luodian'), 'naishuang'); ?>>奶霜白（素雅双色 · 配珊瑚红）</option>
+          <option value="qianmi"<?php echo sugar_sel(sugar_cfg('BgTone', 'luodian'), 'qianmi'); ?>>浅米（素雅双色 · 配秋波）</option>
+          <option value="yuepo"<?php echo sugar_sel(sugar_cfg('BgTone', 'luodian'), 'yuepo'); ?>>月魄（素雅双色 · 配蜜黄）</option>
+          <option value="zhenzhu"<?php echo sugar_sel(sugar_cfg('BgTone', 'luodian'), 'zhenzhu'); ?>>珍珠灰（素雅双色 · 配荷叶绿）</option>
+          <option value="suhui"<?php echo sugar_sel(sugar_cfg('BgTone', 'luodian'), 'suhui'); ?>>素灰色（素雅双色 · 配松石）</option>
           <option value="default"<?php echo sugar_sel(sugar_cfg('BgTone', 'luodian'), 'default'); ?>>默认白</option>
           <option value="warm"<?php echo sugar_sel(sugar_cfg('BgTone', 'default'), 'warm'); ?>>暖米黄</option>
           <option value="cool"<?php echo sugar_sel(sugar_cfg('BgTone', 'default'), 'cool'); ?>>淡蓝</option>
@@ -224,7 +239,7 @@ require $blogpath . 'zb_system/admin/admin_top.php';
           <option value="pink"<?php echo sugar_sel(sugar_cfg('BgTone', 'default'), 'pink'); ?>>淡粉</option>
           <option value="gray"<?php echo sugar_sel(sugar_cfg('BgTone', 'default'), 'gray'); ?>>浅灰</option>
         </select>
-          <span class="tip">仅在背景模式为「纯色 / 色调」时生效，亮色和暗色模式各有配套色值</span></td>
+          <span class="tip">仅在背景模式为「纯色 / 色调」时生效，亮色和暗色模式各有配套色值；素雅双色建议与上方「主题强调色」成对选择</span></td>
       </tr>
       <tr>
         <td class="label">背景图片地址</td>

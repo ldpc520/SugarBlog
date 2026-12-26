@@ -39,7 +39,15 @@
   --vp-nav-height: 60px;
 }
 
+/* 素雅双色 8 组主色(v1.4.6):brand-1 加深保小字对比度,brand-2 原色,brand-3 浅一档,soft 原色 14% */
+html[theme-color="qiangwei"] { --vp-c-brand-1: #b45a48; --vp-c-brand-2: #ed765f; --vp-c-brand-3: #f29c8c; --vp-c-brand-soft: rgba(237,118,95,.14); }
 html[theme-color="luodian"] { --vp-c-brand-1: #5b5e7d; --vp-c-brand-2: #737699; --vp-c-brand-3: #9295b3; --vp-c-brand-soft: rgba(115,118,153,.14); }
+html[theme-color="wasong"] { --vp-c-brand-1: #5f7b66; --vp-c-brand-2: #6c8c74; --vp-c-brand-3: #95ac9b; --vp-c-brand-soft: rgba(108,140,116,.14); }
+html[theme-color="shanhu"] { --vp-c-brand-1: #a7615a; --vp-c-brand-2: #e8877d; --vp-c-brand-3: #eea9a1; --vp-c-brand-soft: rgba(232,135,125,.14); }
+html[theme-color="qiubo"] { --vp-c-brand-1: #4a7c8d; --vp-c-brand-2: #68aec6; --vp-c-brand-3: #92c5d6; --vp-c-brand-soft: rgba(104,174,198,.14); }
+html[theme-color="mihuang"] { --vp-c-brand-1: #887130; --vp-c-brand-2: #fbd159; --vp-c-brand-3: #fcde87; --vp-c-brand-soft: rgba(251,209,89,.14); }
+html[theme-color="heye"] { --vp-c-brand-1: #5f7c58; --vp-c-brand-2: #8cb782; --vp-c-brand-3: #accba5; --vp-c-brand-soft: rgba(140,183,130,.14); }
+html[theme-color="songshi"] { --vp-c-brand-1: #4f7b7f; --vp-c-brand-2: #6ca9ae; --vp-c-brand-3: #95c1c5; --vp-c-brand-soft: rgba(108,169,174,.14); }
 html[theme-color="indigo"] { --vp-c-brand-1: #3451b2; --vp-c-brand-2: #3a5ccc; --vp-c-brand-3: #5672cd; --vp-c-brand-soft: #646cff24; }
 html[theme-color="blue"] { --vp-c-brand-1: #409eff; --vp-c-brand-2: #79bbff; --vp-c-brand-3: #a0cfff; --vp-c-brand-soft: #ecf5ff; }
 html[theme-color="green"] { --vp-c-brand-1: #18794e; --vp-c-brand-2: #299764; --vp-c-brand-3: #30a46c; --vp-c-brand-soft: #10b98124; }
@@ -57,6 +65,17 @@ html.dark {
   --vp-c-brand-1: #b3b6d1;
   --vp-c-brand-2: #9a9dc0;
   --vp-c-brand-3: #737699;
+}
+/* 素雅双色暗色模式主色(提亮保对比度) */
+html.dark[theme-color="qiangwei"] { --vp-c-brand-1: #f5b4a7; --vp-c-brand-2: #f19482; --vp-c-brand-3: #ed765f; }
+html.dark[theme-color="luodian"] { --vp-c-brand-1: #b3b6d1; --vp-c-brand-2: #9a9dc0; --vp-c-brand-3: #737699; }
+html.dark[theme-color="wasong"] { --vp-c-brand-1: #aec0b3; --vp-c-brand-2: #8ca593; --vp-c-brand-3: #6c8c74; }
+html.dark[theme-color="shanhu"] { --vp-c-brand-1: #f2bdb8; --vp-c-brand-2: #eda19a; --vp-c-brand-3: #e8877d; }
+html.dark[theme-color="qiubo"] { --vp-c-brand-1: #acd2e0; --vp-c-brand-2: #89c0d3; --vp-c-brand-3: #68aec6; }
+html.dark[theme-color="mihuang"] { --vp-c-brand-1: #fde6a4; --vp-c-brand-2: #fcdb7e; --vp-c-brand-3: #fbd159; }
+html.dark[theme-color="heye"] { --vp-c-brand-1: #c0d7ba; --vp-c-brand-2: #a5c79e; --vp-c-brand-3: #8cb782; }
+html.dark[theme-color="songshi"] { --vp-c-brand-1: #aed0d2; --vp-c-brand-2: #8cbcc0; --vp-c-brand-3: #6ca9ae; }
+html.dark {
 
   --bg-gradient: 20, 20, 20, .7;
   --bg-gradient-home: 20, 20, 20;
